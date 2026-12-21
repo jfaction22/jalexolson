@@ -1,19 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
 // ─────────────────────────────────────────────────────────────
-// jalexolson.com v2 — agentic engineering consulting.
-// Hero -> Field reports -> Offers -> Work -> Contact.
-// The v1 generalist page is archived verbatim in
-// jalexolson-backup-v1.jsx (mount at a private route with
-// <meta name="robots" content="noindex,nofollow">).
-// Drop into an Astro island (client:idle), a Remix route, or any
-// Vite app. Single default export, no required props, system
-// fonts only. One image on the whole page: put
-// jack-maroon-bells.webp in your public/ folder.
+// jalexolson.com v3 — AI builder profile, in step with the resume.
+// Hero -> Builds -> Approach -> Field reports -> Background ->
+// More builds -> Contact.
+// Earlier versions: the v1 generalist page is archived verbatim
+// in jalexolson-backup-v1.jsx; the v2 consulting page (offers and
+// pricing) is in git history at d526da0.
+// Single default export, no required props, system fonts only.
+// Facts on this page mirror the resume. Change one, change both.
 // ─────────────────────────────────────────────────────────────
 
 const PHOTO = "/jack-maroon-bells.webp";
-const CAL = "https://calendly.com/jalexolson/triage"; // TODO: swap in your real booking link
+const EMAIL = "jack@jalexolson.com";
 
 const C = {
   paper: "#F7F8F6",
@@ -36,69 +35,164 @@ const C = {
 // ───────────── DATA (edit freely) ─────────────
 
 const MARQUEE = [
-  "AI agents", "Reliability", "Injection defense", "Evals", "Observability",
-  "Cloudflare Workers", "Supabase", "MCP", "Prerendering", "Cost control", "React",
+  "Claude Code", "Claude API", "MCP servers", "n8n", "Evals", "Workflow automation",
+  "TypeScript", "Python", "Postgres", "Supabase", "Cloudflare Workers",
 ];
 
-// The three ways to hire me. First card gets the featured tint.
-const OFFERS = [
+// Hero numbers. Each one is backed by a build or a role further down.
+const STATS = [
+  ["197K", "renders logged by Rendr.it"],
+  ["20K+", "price observations in BuildAGolfSim"],
+  ["100+", "client sites run in production"],
+  ["11", "years at an insurance and benefits firm"],
+];
+
+// The headline builds, in resume order. `points` are the resume bullets.
+const BUILDS = [
   {
-    icon: "search",
-    featured: true,
-    label: "Agent reliability & security audit",
-    price: "$3,500 · fixed price · 2-week turnaround",
-    benefit: "Know where your agent will fail before it does",
-    how:
-      "A fixed-scope review of your agent system: architecture, tool-calling boundaries, prompt-injection surface, token spend, failure modes, and observability gaps. You get a prioritized P0/P1/P2 report and a 60-minute walkthrough. The field reports above are the kind of thing I find.",
-    tags: ["Architecture", "Injection surface", "Cost", "Evals"],
-    visual: "Sample audit page: prioritized P0/P1/P2 findings",
-  },
-  {
-    icon: "bot",
-    label: "Agent rescue",
-    price: "$175/hr · booked in 10-hour blocks",
-    benefit: "Your agent is misbehaving in production. I've been there.",
-    how:
-      "Runaway token costs, loops, injection abuse, drift, restart storms — I diagnose and fix live agent systems. Ten-hour blocks keep it moving: no drawn-out SOW, no discovery phase, straight to the logs.",
-    tags: ["Incident response", "Hardening", "Observability"],
-    visual: "Before / after: error rate and cost graphs",
-  },
-  {
-    icon: "globe",
-    label: "AI visibility · GEO",
-    price: "from $2,500/mo · retainer",
-    benefit: "Show up in AI answers, not just search results",
-    how:
-      "ChatGPT, Claude, and Perplexity are becoming the front door to your customers. I make your site readable to AI crawlers and your data callable by agents: structured data, prerendering, MCP servers. I built and operate the prerender infrastructure this runs on.",
-    tags: ["GEO/AEO", "JSON-LD", "Prerendering", "MCP"],
-    img: "/seo-vibe-hero.webp",
+    name: "BuildAGolfSim",
+    status: "live",
+    statusLabel: "Live",
+    what: "Consumer price comparison product for golf simulators",
+    href: "https://buildagolfsim.com",
+    hrefLabel: "buildagolfsim.com",
+    points: [
+      "Took it from idea to production: prototyped in Lovable, rebuilt with Claude Code on Cloudflare Workers and Supabase, and cut over in December 2026 with every user account and password intact.",
+      "Built the price pipeline from scheduled triggers through queues to a validator: 20,000+ price observations across 202 products and 49 retailers.",
+      "Ran the rebuild as parallel Claude Code sessions working a backlog under written rules, with a pass-or-fail check for every fix, CI blocking deploys, and staging before production.",
+    ],
+    stack: ["Claude Code", "Cloudflare Workers", "Queues", "Supabase"],
+    img: "/bags.webp",
     imgW: 1000,
-    imgH: 562,
-    imgAlt: "SEO Vibe landing page showing what Google sees before and after prerendering: an empty root div versus full content",
+    imgH: 633,
+    imgAlt: "BuildAGolfSim home page: a room check that shows which kinds of launch monitor fit a 12 by 17 foot room, with a to-scale drawing of the room",
   },
-];
-
-const PRODUCTS = [
   {
-    name: "Rendr.it / SEO Vibe",
-    what: "Prerendering and SEO infrastructure for React and Vite SPAs",
-    detail:
-      "A Cloudflare Worker classifies traffic at the edge: search crawlers and AI crawlers get rendered HTML, humans get the SPA. Runs production traffic for client sites today, and it's the engine behind my SPA SEO service.",
-    stack: ["Cloudflare Workers", "Docker", "Redis", "Coolify"],
+    name: "Rendr.it",
+    status: "live",
+    statusLabel: "In production",
+    what: "Prerendering service running for 5 client websites",
+    points: [
+      "Built a Cloudflare Worker that serves rendered pages to search and AI crawlers while people get the app. About 197,000 renders logged as of December 2026.",
+      "Contained an open-proxy abuse incident (6,844 container restarts) with a domain allowlist, per-origin rate limits and hard timeouts, with no outage for paying customers.",
+    ],
+    stack: ["Cloudflare Workers", "Docker", "Redis"],
     img: "/rendrit-dashboard.webp",
+    imgW: 1000,
+    imgH: 621,
     imgAlt: "Rendr.it prerender dashboard: 610 active URLs, 100 percent success rate, prerender activity and cache hit rate charts, 5,781 pages tracked",
   },
   {
+    name: "Automations and internal tools",
+    status: "live",
+    statusLabel: "In daily use",
+    what: "The tooling I run my own work on",
+    points: [
+      "Built the CRM and ticketing platform that ran a 100+ site agency when nothing off the shelf fit.",
+      "Run self-hosted n8n with multi-agent content workflows, Claude Code skills and an MCP server.",
+      "Used AI to automate security, backups and monitoring on the server that hosts about 30 client sites, so they run with little hands-on time.",
+      "Python tooling: a model eval rig and a trading bot with Monte Carlo parameter sweeps.",
+    ],
+    stack: ["n8n", "Claude Code skills", "MCP", "Python"],
+    img: "/agent-workflow.webp",
+    imgW: 1000,
+    imgH: 527,
+    imgAlt: "Multi-agent content automation workflow with research agents, planners, and writers wired together in n8n",
+  },
+  {
+    name: "UseBylaws",
+    status: "wip",
+    statusLabel: "Pre-launch",
+    what: "A Claude pipeline that audits HOA governing documents against Colorado statute",
+    points: [
+      "A fast model screens each document and a stronger model audits it against the statute text.",
+      "A regression harness built on an attorney's reviewed findings tests every prompt change before it ships.",
+      "It works and it has no outside users yet. I list it for the testing method, not for traction.",
+    ],
+    stack: ["Claude API", "Regression harness", "Statute corpus"],
+  },
+];
+
+// How the work goes when I sit down with a team.
+const STEPS = [
+  {
+    icon: "search",
+    title: "Watch the work",
+    text:
+      "I sit with the people who do the job and map the workflow before I build anything. I spent more than a decade in insurance sales and marketing myself, so I ask about the work, not the tech.",
+  },
+  {
+    icon: "code",
+    title: "Ship the simplest thing",
+    text:
+      "A Claude skill, an n8n workflow or a short script usually beats a platform project. I prototype fast and rebuild properly once it earns its place. BuildAGolfSim started as a Lovable prototype.",
+  },
+  {
+    icon: "gauge",
+    title: "Make it trustworthy",
+    text:
+      "Written rules for the coding agents, a pass-or-fail check for every fix, CI that blocks deploys, and staging before production. Prompt changes get regression tests like any other change.",
+  },
+  {
+    icon: "plug",
+    title: "Measure it and hand it off",
+    text:
+      "At my agency I built the dashboards that showed each client its results month over month. What I build gets documented and handed over so the team that uses it can run it.",
+  },
+];
+
+// Work history, newest first. Titles and years are as Jack gave
+// them in December 2026 and match the resume. `dates` is optional.
+const BACKGROUND = [
+  {
+    org: "Independent builder",
+    role: "Colorado",
+    text:
+      "I scope, build and run software for clients and for my own products, from first conversation to handoff and support. Recent work includes a three-month client engagement on a payments platform (card processor file ingestion and a user offboarding flow with access revocation) and several e-commerce stores, one of which I operated for a year.",
+  },
+  {
+    org: "Levotate",
+    role: "Founder · web development and marketing agency (J Faction LLC)",
+    dates: "2016 to present · started as J Faction, rebranded 2020",
+    text:
+      "Started as a side business alongside my marketing job. Worked directly with owners of e-commerce, SaaS, B2B and B2C businesses to automate marketing and lead handling, using HubSpot at the agency. Ran 100+ client WordPress sites in production at its peak and still manage about 30 on a server I administer, where I used AI to automate security, backups and monitoring. Led a small team of developers and advertising specialists.",
+  },
+  {
+    org: "The Olson Group",
+    role: "Employee benefits and group insurance",
+    dates: "VP of Marketing, 2020 to 2025 · Director of Marketing, 2014 to 2020",
+    text:
+      "Built the company website and managed its CRMs, Salesforce and HubSpot. Connected the CRM to the email marketing platform to automate lead generation, and built the website funnel that produced 20+ qualified leads a month. Grew website traffic 131% in a year. Set goals with leadership and the sales team, prepared budgets, and reported results to the board.",
+  },
+  {
+    org: "State Farm",
+    role: "Sales and marketing",
+    dates: "2013 to 2014",
+    text:
+      "Passed the Property and Casualty and the Life and Health licensing exams, and hit sales quota every month.",
+  },
+  {
+    org: "Education",
+    role: "University of Nebraska-Lincoln",
+    text: "B.S. in Business Administration, 2012.",
+  },
+];
+
+// Smaller builds for the reel. Only projects with a screenshot.
+const MORE = [
+  {
     name: "OleyBot",
+    kind: "live",
     img: "/oleybot.webp",
     imgAlt: "OleyBot landing page: Be first to the drop, with the Discord restock monitor dashboard showing live watching status and recent catches",
     what: "Licensed desktop automation for streamers and TCG collectors",
     detail:
-      "Commercial desktop app with license validation, gated binary distribution through Supabase Edge Functions and signed URLs, and Stripe billing. If your product needs licensing or payments, I've built that end to end.",
+      "Commercial desktop app with license validation, gated binary distribution through Supabase Edge Functions and signed URLs, and Stripe billing.",
     stack: ["Supabase", "Edge Functions", "React", "Stripe"],
   },
   {
     name: "Bonsai Mail",
+    kind: "live",
     img: "/bonsai-mail.webp",
     imgAlt: "Bonsai Mail campaign analytics: 6.7K emails sent, 4.44 percent reply rate, 44 opportunities worth 22,000 dollars",
     what: "Cold email platform with multi-tenant OAuth",
@@ -108,52 +202,26 @@ const PRODUCTS = [
   },
   {
     name: "Blocknerds",
+    kind: "live",
     img: "/blocknerds.webp",
     imgAlt: "Blocknerds swing dashboard for ETH reading weak bullish at 50 percent confidence, with signal breakdown across trend, flow, structure, and exhaustion, and liquidation-sourced floor and ceiling levels",
     what: "Real-time crypto market intelligence dashboard",
     detail:
-      "Live derivatives data: CVD, open interest, funding, liquidation maps, and a fleet of alert bots running under PM2 on my own server. Streaming data and dashboards are familiar ground.",
+      "Live derivatives data: CVD, open interest, funding, liquidation maps, and a fleet of alert bots running under PM2 on my own server.",
     stack: ["React/Vite", "CoinGlass API", "Node", "PM2"],
   },
   {
-    name: "Levotate",
-    img: "/levotate.webp",
-    imgAlt: "Levotate agency site: next-level lead generation for local businesses, with a client website preview",
-    retired: true,
-    what: "My web development and marketing agency, now sunset",
-    detail:
-      "Ran over a hundred WordPress sites in production on a dedicated server I administered myself. Performance, SEO, ads, backups, the works. Built up and sold a 34 client management business along the way.",
-    stack: ["WordPress", "cPanel/WHM", "Cloudflare", "SEO"],
-  },
-];
-
-// Side projects: smaller cards below the flagship products.
-// Verify the stack tags and details, these are drafts.
-const SIDE_PROJECTS = [
-  {
-    name: "Build a Golf Sim (BAGS)",
-    img: "/bags.webp",
-    imgAlt: "buildagolfsim.com component builder comparing launch monitors, projectors, and screens across retailers with live prices and compatibility checks",
-    detail:
-      "buildagolfsim.com. Specs a complete golf simulator around your room and budget. No spreadsheet math, no guesswork.",
-    stack: ["React", "Interactive builder"],
-  },
-  {
-    name: "Levotate CRM + Ticketing",
-    detail:
-      "The internal platform that kept a 100+ site agency sane, built because nothing off the shelf fit how we worked.",
-    stack: ["React", "Internal tools"],
-  },
-  {
     name: "CampSpot Finder",
+    kind: "side",
+    img: "/campspot-finder.webp",
+    imgAlt: "CampSpot Finder ranking Colorado camping lots by overall score, with June sun position, shade and accessibility ratings, and an illustrated Jellystone Park campground map",
     detail:
       "Ranks Colorado camping lots by sun position, shade, hookups, and ten rating criteria, with month-by-month sun modeling and illustrated campground maps.",
     stack: ["React", "Maps", "Geo data"],
-    img: "/campspot-finder.webp",
-    imgAlt: "CampSpot Finder ranking Colorado camping lots by overall score, with June sun position, shade and accessibility ratings, and an illustrated Jellystone Park campground map",
   },
   {
     name: "Workout Tracker",
+    kind: "side",
     img: "/workout-tracker.webp",
     imgAlt: "Spartan 300 workout tracker with progress bars and rep counters for pull-ups, deadlifts, and push-ups",
     detail:
@@ -161,22 +229,14 @@ const SIDE_PROJECTS = [
     stack: ["React", "Mobile-first"],
   },
   {
-    name: "League Chat",
+    name: "Levotate",
+    kind: "running",
+    img: "/levotate.webp",
+    imgAlt: "Levotate agency site: next-level lead generation for local businesses, with a client website preview",
+    what: "My web development and marketing agency",
     detail:
-      "Real time chat for fantasy football leagues. Smack talk threaded to matchups and trades, not lost in a group text.",
-    stack: ["React", "Realtime"],
-  },
-  {
-    name: "Colorado Snow Tracker",
-    detail:
-      "Live snowfall and conditions for Colorado resorts in one dashboard, so a powder day never sneaks past.",
-    stack: ["React", "Data viz", "APIs"],
-  },
-  {
-    name: "Card Vault",
-    detail:
-      "A Pokemon card collection manager with the capabilities of Dex: sets, variants, condition, market values.",
-    stack: ["React", "Collection data"],
+      "Ran over a hundred WordPress sites in production at its peak. Still manages about 30 client sites on a server I administer, with security, backups and monitoring automated.",
+    stack: ["WordPress", "cPanel/WHM", "Cloudflare", "SEO"],
   },
 ];
 
@@ -223,25 +283,16 @@ const INCIDENTS = [
   },
 ];
 
-
 const LINKS = [
-  { label: "Book a call", href: CAL },
-  { label: "Email", href: "mailto:jack@jalexolson.com" },
-  { label: "GitHub", href: "https://github.com/jalexolson" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/jalexolson" },
-];
-
-// The salon wall: every project, one gallery.
-// kind: "live" | "side" | "retired" | "wip" drives the frame badge.
-const GALLERY = [
-  ...PRODUCTS.map((p) => ({ ...p, kind: p.retired ? "retired" : "live" })),
-  ...SIDE_PROJECTS.map((p) => ({ ...p, kind: "side" })),
+  { label: "Email", href: `mailto:${EMAIL}`, primary: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/j-alex-olson/" },
+  { label: "GitHub", href: "https://github.com/jfaction22" },
 ];
 
 const BADGES = {
   live: { label: "Live", color: "#1F7A4D", border: "rgba(31,122,77,0.4)" },
   side: { label: "Side project", color: "#5D6873", border: "#E3E6E3" },
-  retired: { label: "Retired", color: "#5D6873", border: "#E3E6E3" },
+  running: { label: "Still running", color: "#1F7A4D", border: "rgba(31,122,77,0.4)" },
   wip: { label: "In progress", color: "#A8440E", border: "rgba(232,99,28,0.5)" },
 };
 
@@ -687,69 +738,95 @@ export default function Portfolio() {
           color: ${C.faint};
           margin-top: 4px;
         }
-        /* ── the deck: services as sticky stacking cards ──
-           Pure CSS: each card pins below the header and the next
-           one scrolls up and over it. Offsets leave a 12px peek
-           of each covered card, like a deck edge. */
-        .pf-stack { display: grid; gap: 30px; }
-        .pf-stack-card {
-          position: sticky;
-          top: calc(74px + (var(--i) * 12px));
-          min-height: min(64vh, 620px);
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          gap: 28px;
+        /* ── builds: one card per headline build, screenshot beside
+           the resume bullets. Alternate sides on wide screens. ── */
+        .pf-builds { display: grid; gap: 22px; }
+        .pf-build {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 34px;
+          align-items: center;
           background: ${C.card};
           border: 1px solid ${C.line};
           border-radius: 18px;
-          padding: 36px 44px 40px;
+          padding: 28px;
         }
-        .pf-stack-text { text-align: center; max-width: 680px; margin: 0 auto; }
-        .pf-stack-caption {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          gap: 8px;
-          color: ${C.accentText};
-          font-family: ${C.mono};
-          font-size: 11px;
-          letter-spacing: 1.6px;
-          text-transform: uppercase;
-        }
-        .pf-stack-media { display: flex; justify-content: center; }
-        .pf-stack-media img {
-          width: auto;
+        .pf-build:nth-child(even) .pf-build-media { order: 2; }
+        .pf-build-solo { grid-template-columns: 1fr; }
+        .pf-build-media img {
+          width: 100%;
           height: auto;
-          max-width: 100%;
-          max-height: 460px;
-          border-radius: 14px;
+          display: block;
+          border-radius: 12px;
           border: 1px solid ${C.line};
           box-shadow: 0 10px 30px rgba(24,32,40,0.10);
         }
-        .pf-stack-media .pf-ph { width: 100%; max-width: 720px; aspect-ratio: 16 / 7; }
-        .pf-stack-card:first-child {
-          background: #FDF1E9;
-          border-color: rgba(232,99,28,0.4);
-          box-shadow: 0 10px 28px rgba(24,32,40,0.06);
+        .pf-build-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 6px; }
+        .pf-build-name { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; margin: 0; }
+        .pf-build-what { font-size: 14px; font-weight: 700; color: ${C.accentText}; margin: 0 0 12px; }
+        .pf-build-points { margin: 0 0 16px; padding-left: 18px; display: grid; gap: 9px; }
+        .pf-build-points li { font-size: 14.5px; color: ${C.slate}; line-height: 1.6; }
+        .pf-build-points li::marker { color: ${C.accent}; }
+        .pf-build-solo .pf-build-points { max-width: 760px; }
+        .pf-build-link {
+          display: inline-block;
+          font-family: ${C.mono};
+          font-size: 12.5px;
+          font-weight: 700;
+          color: ${C.accentText};
+          text-decoration: none;
+          border-bottom: 1px solid rgba(232,99,28,0.45);
+          margin-bottom: 14px;
         }
-        /* image placeholder: swap for a real <img loading="lazy"> later */
-        .pf-ph {
+        .pf-build-link:hover { border-bottom-color: ${C.accent}; }
+        /* ── approach: four steps in a row ── */
+        .pf-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .pf-step {
+          background: ${C.card};
+          border: 1px solid ${C.line};
           border-radius: 14px;
-          background: rgba(24,32,40,0.045);
-          aspect-ratio: 4 / 3;
-          display: grid;
-          place-items: center;
-          text-align: center;
-          padding: 20px;
+          padding: 20px 20px 22px;
         }
+        .pf-step-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          color: ${C.accentText};
+          font-family: ${C.mono};
+          font-size: 12px;
+          letter-spacing: 1.6px;
+          margin-bottom: 14px;
+        }
+        .pf-step-title { font-size: 16px; font-weight: 800; margin: 0 0 8px; }
+        .pf-step-text { font-size: 13.5px; color: ${C.slate}; line-height: 1.65; margin: 0; }
+        /* ── background: work history as a ruled list ── */
+        .pf-bg { border-top: 1px solid ${C.line}; }
+        .pf-bg-row {
+          display: grid;
+          grid-template-columns: 250px 1fr;
+          gap: 28px;
+          padding: 20px 0;
+          border-bottom: 1px solid ${C.line};
+        }
+        .pf-bg-org { font-size: 16px; font-weight: 800; }
+        .pf-bg-role {
+          font-family: ${C.mono};
+          font-size: 11.5px;
+          letter-spacing: 0.4px;
+          color: ${C.faint};
+          line-height: 1.6;
+          margin-top: 4px;
+        }
+        .pf-bg-text { font-size: 14.5px; color: ${C.slate}; line-height: 1.7; margin: 0; max-width: 640px; }
         @media (max-width: 860px) {
-          .pf-stack-card {
-            min-height: 0;
-            gap: 20px;
-            padding: 26px 22px 30px;
-          }
-          .pf-ph { aspect-ratio: 16 / 10; }
+          .pf-build { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+          .pf-build:nth-child(even) .pf-build-media { order: 0; }
+          .pf-steps { grid-template-columns: 1fr 1fr; }
+          .pf-bg-row { grid-template-columns: 1fr; gap: 8px; }
+        }
+        @media (max-width: 560px) {
+          .pf-steps { grid-template-columns: 1fr; }
+          .pf-nav-opt { display: none; }
         }
         /* ── the spotlight reel: every project on a center-stage
            carousel. Scroll-snap + a tiny scale-by-distance script;
@@ -794,7 +871,6 @@ export default function Portfolio() {
           overflow: hidden;
         }
         .pf-gart img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .pf-gretired .pf-gart img { filter: grayscale(1); opacity: 0.9; }
         .pf-gbadge {
           position: absolute;
           top: -10px;
@@ -894,13 +970,11 @@ export default function Portfolio() {
           user-select: none;
           pointer-events: none;
         }
-        /* render perf for sections below the offers deck only.
-           Excluded: the hero (content-visibility's paint containment
-           would clip the photo's drop shadow), the field reports
-           terminal (usually near the fold), and the offers section
-           (containment breaks the sticky stacking cards and would
-           clip their shadows). */
-        section:nth-of-type(n+4) { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+        /* render perf for sections far below the fold only (.pf-cv).
+           Not on the hero, the builds or the field reports terminal:
+           content-visibility's paint containment would clip their
+           drop shadows. */
+        .pf-cv { content-visibility: auto; contain-intrinsic-size: auto 600px; }
         @media (max-width: 1200px) {
           .pf-ghost { display: none; }
         }
@@ -924,7 +998,6 @@ export default function Portfolio() {
           .pf-marquee-track { animation: none; }
           .pf-hl { animation: none; background-size: 100% 42%; }
           .pf-spot-card { transition: none; }
-          .pf-hydrated .pf-b-tile:hover { transform: none; }
           .pf-hydrated .pf-cursor { animation: none; }
         }
       `}</style>
@@ -936,6 +1009,7 @@ export default function Portfolio() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            gap: 14,
             padding: "22px 0",
             borderBottom: `1px solid ${C.line}`,
           }}
@@ -944,10 +1018,10 @@ export default function Portfolio() {
             jalexolson<span style={{ color: C.accentText }}>.com</span>
           </div>
           <nav className="pf-nav" aria-label="Sections" style={{ display: "flex", gap: 18, fontFamily: C.mono, fontSize: 12 }}>
-            <a href="#incidents" style={{ color: C.slate, textDecoration: "none" }}>Field reports</a>
-            <a href="#offers" style={{ color: C.slate, textDecoration: "none" }}>Offers</a>
-            <a href="#work" style={{ color: C.slate, textDecoration: "none" }}>Work</a>
-            <a href="#contact" style={{ color: C.accentText, textDecoration: "none" }}>Book a call</a>
+            <a href="#builds" style={{ color: C.slate, textDecoration: "none" }}>Builds</a>
+            <a href="#approach" className="pf-nav-opt" style={{ color: C.slate, textDecoration: "none" }}>Approach</a>
+            <a href="#background" className="pf-nav-opt" style={{ color: C.slate, textDecoration: "none" }}>Background</a>
+            <a href="#contact" style={{ color: C.accentText, textDecoration: "none" }}>Contact</a>
           </nav>
         </header>
 
@@ -957,26 +1031,35 @@ export default function Portfolio() {
         <section aria-labelledby="hero-title" style={{ padding: "64px 0 56px" }}>
           <div className="pf-hero">
             <div className="pf-intro">
-              <Eyebrow>Alex Olson · Agentic engineer · Colorado</Eyebrow>
+              <Eyebrow>J Alex Olson · AI builder · Colorado</Eyebrow>
               <h1
                 id="hero-title"
                 style={{
-                  fontSize: "clamp(34px, 5.6vw, 56px)",
+                  fontSize: "clamp(32px, 5vw, 50px)",
                   fontWeight: 800,
                   letterSpacing: "-0.022em",
-                  lineHeight: 1.05,
+                  lineHeight: 1.08,
                   margin: "0 0 18px",
                 }}
               >
-                I make AI agents <span className="pf-hl">production-reliable</span>.
+                I find the work that costs a team the most hours and{" "}
+                <span className="pf-hl">rebuild it with AI</span>.
               </h1>
               <p style={{ fontSize: 17, color: C.slate, lineHeight: 1.7, maxWidth: 560, margin: "0 0 26px" }}>
-                14+ years building for the web. Five SaaS products I ship and operate myself,
-                including agent fleets that have survived real attacks, real load, and real
-                2 a.m. pages. Now I do that for your systems.
+                Then I stay until people use it. I came up on the business side: insurance sales,
+                more than a decade leading marketing at an employee benefits firm, and founding a
+                web agency that ran 100+ client sites. For the past two years I have built and run production software
+                with Claude Code, the Claude API and MCP, with written rules and tests so the
+                output can be trusted.
               </p>
-              <div>
-                <a href={CAL} className="pf-cta">Book a 20-min triage call</a>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 22px" }}>
+                <a href="#builds" className="pf-cta">See what I've built</a>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  style={{ fontFamily: C.mono, fontSize: 13, color: C.slate, textDecoration: "none", borderBottom: `1px solid ${C.line}` }}
+                >
+                  {EMAIL}
+                </a>
               </div>
             </div>
             <div className="pf-hero-photo">
@@ -986,7 +1069,7 @@ export default function Portfolio() {
                   src={PHOTO}
                   srcSet="/jack-maroon-bells-480.webp 480w, /jack-maroon-bells.webp 780w"
                   sizes="(max-width: 760px) 90vw, 400px"
-                  alt="Alex Olson standing at Maroon Lake below the Maroon Bells near Aspen, Colorado"
+                  alt="J Alex Olson standing at Maroon Lake below the Maroon Bells near Aspen, Colorado"
                   width="780"
                   height="1040"
                   fetchPriority="high"
@@ -996,14 +1079,9 @@ export default function Portfolio() {
             </div>
           </div>
 
-          {/* stats strip: the resume paragraph, as numbers */}
+          {/* stats strip: the proof, as numbers */}
           <div className="pf-stats">
-            {[
-              ["14+", "years building for the web"],
-              ["5", "SaaS products shipped"],
-              ["150+", "sites managed"],
-              ["$20k+", "yearly costs cut with my own tools"],
-            ].map(([n, l]) => (
+            {STATS.map(([n, l]) => (
               <div key={l} className="pf-stat">
                 <div className="pf-stat-n">{n}</div>
                 <div className="pf-stat-l">{l}</div>
@@ -1026,6 +1104,65 @@ export default function Portfolio() {
             ))}
           </div>
         </div>
+
+        {/* builds: the resume's "Built with AI and in use" section */}
+        <section id="builds" aria-labelledby="builds-title" className="pf-reveal" style={{ padding: "48px 0 54px" }}>
+          <Eyebrow>Built with AI and in use</Eyebrow>
+          <h2 id="builds-title" style={{ fontSize: "clamp(22px, 3.5vw, 30px)", fontWeight: 800, letterSpacing: -0.6, margin: "0 0 26px" }}>
+            Things I built that people use
+          </h2>
+          <div className="pf-builds">
+            {BUILDS.map((b) => (
+              <article key={b.name} className={"pf-build pf-card" + (b.img ? "" : " pf-build-solo")}>
+                {b.img ? (
+                  <div className="pf-build-media">
+                    <img src={b.img} alt={b.imgAlt} width={b.imgW} height={b.imgH} loading="lazy" decoding="async" />
+                  </div>
+                ) : null}
+                <div>
+                  <div className="pf-build-head">
+                    <h3 className="pf-build-name">{b.name}</h3>
+                    <Chip tone={b.status === "live" ? "green" : "accent"}>{b.statusLabel}</Chip>
+                  </div>
+                  <p className="pf-build-what">{b.what}</p>
+                  {b.href ? (
+                    <a className="pf-build-link" href={b.href}>{b.hrefLabel} ↗</a>
+                  ) : null}
+                  <ul className="pf-build-points">
+                    {b.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {b.stack.map((t) => (
+                      <Chip key={t}>{t}</Chip>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* approach */}
+        <section id="approach" aria-labelledby="approach-title" className="pf-reveal" style={{ padding: "26px 0 54px" }}>
+          <Eyebrow>Approach</Eyebrow>
+          <h2 id="approach-title" style={{ fontSize: "clamp(22px, 3.5vw, 30px)", fontWeight: 800, letterSpacing: -0.6, margin: "0 0 26px" }}>
+            How I work with a team
+          </h2>
+          <div className="pf-steps">
+            {STEPS.map((s, i) => (
+              <div key={s.title} className="pf-step pf-card">
+                <div className="pf-step-top">
+                  <span>0{i + 1}</span>
+                  <Icon name={s.icon} />
+                </div>
+                <h3 className="pf-step-title">{s.title}</h3>
+                <p className="pf-step-text">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* incident reports */}
         <section id="incidents" aria-labelledby="incidents-title" className="pf-reveal" style={{ padding: "26px 0 54px", position: "relative" }}>
@@ -1052,7 +1189,7 @@ export default function Portfolio() {
                   <div className="pf-term-kv"><span className="pf-term-k">fix</span><span>{ir.fix}</span></div>
                   <div className="pf-term-kv">
                     <span className="pf-term-k">outcome</span>
-                    <span>{ir.outcome} <span className="pf-term-ok">✓ resolved</span>{ir.saved ? <span className="pf-term-saved"> [{ir.saved} saved]</span> : null}</span>
+                    <span>{ir.outcome} <span className="pf-term-ok">✓ resolved</span></span>
                   </div>
                 </div>
               ))}
@@ -1061,124 +1198,52 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* services: sticky stacking deck (no pf-reveal here, a
-            transformed ancestor would break position: sticky) */}
-        <section id="offers" aria-labelledby="services-title" style={{ padding: "26px 0 54px" }}>
-          <Eyebrow>Offers</Eyebrow>
-          <h2 id="services-title" style={{ fontSize: "clamp(22px, 3.5vw, 30px)", fontWeight: 800, letterSpacing: -0.6, margin: "0 0 26px" }}>
-            Three ways to hire me
+        {/* background: the resume's experience section */}
+        <section id="background" aria-labelledby="background-title" className="pf-reveal pf-cv" style={{ padding: "26px 0 54px" }}>
+          <Eyebrow>Background</Eyebrow>
+          <h2 id="background-title" style={{ fontSize: "clamp(22px, 3.5vw, 30px)", fontWeight: 800, letterSpacing: -0.6, margin: "0 0 10px" }}>
+            Business side first, then builder
           </h2>
-          <div className="pf-stack">
-            {OFFERS.map((s, i) => (
-              <div key={s.benefit} className="pf-stack-card" style={{ "--i": i }}>
-                <div className="pf-stack-text">
-                  <div style={{ fontWeight: 800, fontSize: "clamp(24px, 3.4vw, 36px)", letterSpacing: "-0.7px", lineHeight: 1.12, marginBottom: 12 }}>
-                    {s.benefit}
-                  </div>
-                  {s.price ? (
-                    <div style={{ fontFamily: C.mono, fontSize: 13, fontWeight: 700, color: C.accentText, letterSpacing: 0.4, marginBottom: 12 }}>
-                      {s.price}
-                    </div>
-                  ) : null}
-                  <p style={{ fontSize: 14.5, color: C.slate, lineHeight: 1.65, margin: "0 auto 14px", maxWidth: 600 }}>{s.how}</p>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center" }}>
-                    {s.tags.map((t) => (
-                      <Chip key={t}>{t}</Chip>
-                    ))}
+          <p style={{ fontSize: 15, color: C.slate, lineHeight: 1.7, maxWidth: 640, margin: "0 0 24px" }}>
+            I sold insurance and ran marketing before I wrote software, so I know what the
+            people I build for are trying to get done.
+          </p>
+          <div className="pf-bg">
+            {BACKGROUND.map((e) => (
+              <div key={e.org} className="pf-bg-row">
+                <div>
+                  <div className="pf-bg-org">{e.org}</div>
+                  <div className="pf-bg-role">
+                    {e.role}
+                    {e.dates ? <><br />{e.dates}</> : null}
                   </div>
                 </div>
-                <div className="pf-stack-media">
-                  {s.img ? (
-                    <img
-                      src={s.img}
-                      alt={s.imgAlt}
-                      width={s.imgW}
-                      height={s.imgH}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <div className="pf-ph">
-                      <div>
-                        <div style={{ color: C.accentText, marginBottom: 10, display: "flex", justifyContent: "center" }}>
-                          <Icon name={s.icon} />
-                        </div>
-                        <div style={{ fontFamily: C.mono, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase", color: C.accentText, marginBottom: 6 }}>
-                          Image placeholder
-                        </div>
-                        <div style={{ fontFamily: C.mono, fontSize: 12, color: C.faint }}>{s.visual}</div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                <div className="pf-stack-caption">
-                  <Icon name={s.icon} />
-                  <span>{s.label}</span>
-                </div>
+                <p className="pf-bg-text">{e.text}</p>
               </div>
             ))}
           </div>
-
-          {/* the zero-friction closer */}
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: "10px 22px",
-              padding: "34px 12px 0",
-            }}
-          >
-            <div style={{ fontSize: 16, fontWeight: 700 }}>
-              Not sure which one fits?
-            </div>
-            <div style={{ fontSize: 14, color: C.slate }}>
-              20 minutes, no pitch. Bring the symptom, leave with a diagnosis.
-            </div>
-            <a
-              href={CAL}
-              style={{
-                fontFamily: C.mono,
-                fontSize: 13,
-                textDecoration: "none",
-                padding: "8px 16px",
-                borderRadius: 8,
-                border: `1px solid ${C.accent}`,
-                background: C.accentSoft,
-                color: C.accentText,
-                boxShadow: `3px 3px 0 ${C.accent}`,
-              }}
-            >
-              Book a triage call ↗
-            </a>
-          </div>
         </section>
 
-        {/* products */}
-        <section id="work" aria-labelledby="work-title" className="pf-reveal" style={{ padding: "26px 0 54px", position: "relative" }}>
-          <div className="pf-ghost" aria-hidden="true">SHIPPED</div>
-          <Eyebrow>Shipped and still running</Eyebrow>
-          <h2 id="work-title" style={{ fontSize: "clamp(22px, 3.5vw, 30px)", fontWeight: 800, letterSpacing: -0.6, margin: "0 0 26px" }}>
-            Things I built and operate
+        {/* more builds: the spotlight reel */}
+        <section id="more" aria-labelledby="more-title" className="pf-reveal pf-cv" style={{ padding: "26px 0 54px" }}>
+          <Eyebrow>More builds</Eyebrow>
+          <h2 id="more-title" style={{ fontSize: "clamp(22px, 3.5vw, 30px)", fontWeight: 800, letterSpacing: -0.6, margin: "0 0 26px" }}>
+            Other things I've shipped
           </h2>
           <div className="pf-spot" ref={spotRef}>
-            {GALLERY.map((p) => (
-              <div key={p.name} className={"pf-spot-card" + (p.kind === "retired" ? " pf-gretired" : "")}>
+            {MORE.map((p) => (
+              <div key={p.name} className="pf-spot-card">
                 <span className="pf-gbadge" style={{ color: BADGES[p.kind].color, borderColor: BADGES[p.kind].border }}>
                   {BADGES[p.kind].label}
                 </span>
                 <div className="pf-gart">
-                  {p.img ? (
-                    <img src={p.img} alt={p.imgAlt || p.name} loading="lazy" decoding="async" />
-                  ) : (
-                    <span>Exhibit pending</span>
-                  )}
+                  <img src={p.img} alt={p.imgAlt || p.name} loading="lazy" decoding="async" />
                 </div>
                 <div className="pf-gplaque">
                   <div className="pf-gname">{p.name}</div>
                   {p.what ? <div className="pf-gwhat">{p.what}</div> : null}
                   <p className="pf-gdesc">{p.detail}</p>
-                  <div className="pf-gmedium">Medium · {p.stack.join(" · ")}</div>
+                  <div className="pf-gmedium">Stack · {p.stack.join(" · ")}</div>
                 </div>
               </div>
             ))}
@@ -1187,20 +1252,18 @@ export default function Portfolio() {
 
         </main>
 
-
-
-
         {/* contact */}
         <footer id="contact" style={{ padding: "26px 0 64px", borderTop: `1px solid ${C.line}` }}>
           <Eyebrow>Contact</Eyebrow>
           <h2 style={{ fontSize: "clamp(22px, 3.5vw, 30px)", fontWeight: 800, letterSpacing: -0.6, margin: "0 0 14px" }}>
-            Agent acting up? Let's look.
+            Want to see one of these running?
           </h2>
           <p style={{ fontSize: 15, color: C.slate, lineHeight: 1.7, maxWidth: 560, margin: "0 0 24px" }}>
-            Tell me what it's supposed to do and what it's doing instead. Honest read within a day — if it's a ten-minute fix, I'll just tell you.
+            I'm open to full-time AI builder roles. Email me and I'll walk you through any build
+            on this page live: the pipeline, the checks, and what I would do differently.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            {LINKS.map(({ label, href }) => (
+            {LINKS.map(({ label, href, primary }) => (
               <a
                 key={label}
                 href={href}
@@ -1210,10 +1273,10 @@ export default function Portfolio() {
                   textDecoration: "none",
                   padding: "9px 16px",
                   borderRadius: 8,
-                  border: `1px solid ${label === "Book a call" ? C.accent : C.line}`,
-                  boxShadow: label === "Book a call" ? `3px 3px 0 ${C.accent}` : "none",
-                  background: label === "Book a call" ? C.accentSoft : C.card,
-                  color: label === "Book a call" ? C.accentText : C.slate,
+                  border: `1px solid ${primary ? C.accent : C.line}`,
+                  boxShadow: primary ? `3px 3px 0 ${C.accent}` : "none",
+                  background: primary ? C.accentSoft : C.card,
+                  color: primary ? C.accentText : C.slate,
                 }}
               >
                 {label} ↗
@@ -1238,11 +1301,10 @@ export default function Portfolio() {
               : "This page measures its own performance once it loads."}
           </div>
           <div style={{ fontFamily: C.mono, fontSize: 11.5, color: C.faint, lineHeight: 1.9 }}>
-            One image on this page. System fonts only. Motion respects your reduced motion setting.
-            Fully keyboard navigable.
+            System fonts only. Motion respects your reduced motion setting. Fully keyboard navigable.
           </div>
           <div style={{ fontFamily: C.mono, fontSize: 11, color: C.faint, marginTop: 20 }}>
-            © {new Date().getFullYear()} Alex Olson · Built with React, shipped from the edge.
+            © {new Date().getFullYear()} J Alex Olson · Built with Astro and React.
           </div>
         </footer>
       </div>
