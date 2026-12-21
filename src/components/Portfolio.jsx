@@ -90,7 +90,7 @@ const BUILDS = [
     points: [
       "Built the CRM and ticketing platform that ran a 100+ site agency when nothing off the shelf fit.",
       "Run self-hosted n8n with multi-agent content workflows, Claude Code skills and an MCP server.",
-      "Used AI to automate security, backups and monitoring on the server that hosts about 30 client sites, so they run with little hands-on time.",
+      "Used AI to automate security, backups, monitoring and client revisions on the server that hosts about 30 client sites. Work I once paid a contractor for every month now takes me 1 to 3 hours a week.",
       "Python tooling: a model eval rig and a trading bot with Monte Carlo parameter sweeps.",
     ],
     stack: ["n8n", "Claude Code skills", "MCP", "Python"],
@@ -155,7 +155,7 @@ const BACKGROUND = [
     role: "Founder · web development and marketing agency (J Faction LLC)",
     dates: "2016 to present · started as J Faction, rebranded 2020",
     text:
-      "Started as a side business alongside my marketing job. Worked directly with owners of e-commerce, SaaS, B2B and B2C businesses to automate marketing and lead handling, using HubSpot at the agency. Ran 100+ client WordPress sites in production at its peak and still manage about 30 on a server I administer, where I used AI to automate security, backups and monitoring. Led a small team of developers and advertising specialists.",
+      "Started as a side business alongside my marketing job. Worked directly with owners of e-commerce, SaaS, B2B and B2C businesses to automate marketing and lead handling, using HubSpot at the agency. Ran 100+ client WordPress sites in production at its peak and still manage about 30 on a server I administer, in 1 to 3 hours a week, after automating security, backups, monitoring and client revisions with AI. Led a small team of developers and advertising specialists.",
   },
   {
     org: "The Olson Group",
