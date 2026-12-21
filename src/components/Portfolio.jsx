@@ -50,6 +50,19 @@ const STATS = [
 // The headline builds, in resume order. `points` are the resume bullets.
 const BUILDS = [
   {
+    // Named with Jack's go-ahead (Dec 2026) while he confirms with the client.
+    name: "Atlas Payments CRM",
+    status: "live",
+    statusLabel: "In daily use",
+    what: "A custom CRM that about 8 staff use every day",
+    points: [
+      "Built the company's entire CRM from scratch as a three-month client engagement. The team runs on it every day in place of Salesforce or HubSpot.",
+      "Implemented an MCP server so the company's LLM can work with the CRM.",
+      "Connected it to third-party applications, including credit card processing: processor file ingestion and a user offboarding flow with access revocation.",
+    ],
+    stack: ["Custom CRM", "MCP server", "Payments integration"],
+  },
+  {
     name: "BuildAGolfSim",
     status: "live",
     statusLabel: "Live",
@@ -66,19 +79,6 @@ const BUILDS = [
     imgW: 1000,
     imgH: 633,
     imgAlt: "BuildAGolfSim home page: a room check that shows which kinds of launch monitor fit a 12 by 17 foot room, with a to-scale drawing of the room",
-  },
-  {
-    // The client is not named here until Jack confirms it may be public.
-    name: "CRM for a payments company",
-    status: "client",
-    statusLabel: "Client build",
-    what: "A custom CRM with an MCP server and a card processor integration",
-    points: [
-      "Built the client's entire CRM from scratch in a three-month engagement.",
-      "Implemented an MCP server so the company's LLM can work with the CRM.",
-      "Connected it to third-party applications, including credit card processing: processor file ingestion and a user offboarding flow with access revocation.",
-    ],
-    stack: ["Custom CRM", "MCP server", "Payments integration"],
   },
   {
     name: "Rendr.it",
@@ -161,7 +161,7 @@ const BACKGROUND = [
     org: "Independent builder",
     role: "Colorado",
     text:
-      "I scope, build and run software for clients and for my own products, from first conversation to handoff and support. Recent work includes building a payments company's CRM from scratch, with an MCP server for its LLM and a credit card processor integration, and several e-commerce stores, one of which I operated for a year.",
+      "I scope, build and run software for clients and for my own products, from first conversation to handoff and support. Recent work includes building the CRM that Atlas Payments runs on, with an MCP server for its LLM and a credit card processor integration, and several e-commerce stores, one of which I operated for a year.",
   },
   {
     org: "Levotate",

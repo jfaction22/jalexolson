@@ -4,15 +4,15 @@
 
 ## Built with AI and in use
 
+- Atlas Payments CRM (client build): built the entire CRM from scratch in a three-month engagement. About 8 staff use it every day in place of Salesforce or HubSpot. Includes an MCP server for the company's LLM and integrations with third-party applications, including credit card processing.
 - [BuildAGolfSim](https://buildagolfsim.com): live consumer price comparison product for golf simulators. Prototyped in Lovable, rebuilt with Claude Code on Cloudflare Workers and Supabase, cut over in December 2026 with every user account intact. The price pipeline holds 20,000+ price observations across 202 products and 49 retailers.
-- CRM for a payments company (client build): built the entire CRM from scratch in a three-month engagement, implemented an MCP server for the company's LLM, and connected third-party applications including credit card processing.
 - Rendr.it: prerendering service in production for 5 client websites. A Cloudflare Worker serves rendered pages to search and AI crawlers while people get the app. About 197,000 renders logged as of December 2026.
 - Automations and internal tools: the CRM and ticketing platform that ran a 100+ site agency, self-hosted n8n with multi-agent content workflows, Claude Code skills, an MCP server, and Python tooling (a model eval rig and a trading bot with Monte Carlo parameter sweeps).
 - UseBylaws (pre-launch, no outside users yet): a Claude pipeline that audits HOA governing documents against Colorado statute, with a regression harness built on an attorney's reviewed findings.
 
 ## Background
 
-- Independent builder: software for clients and my own products, including a payments company's CRM built from scratch.
+- Independent builder: software for clients and my own products, including the CRM that Atlas Payments runs on.
 - Levotate, founder: web development and marketing agency, started in 2016 as J Faction and rebranded in 2020. Ran 100+ client WordPress sites in production at its peak and still manages about 30 in 1 to 3 hours a week, after automating security, backups, monitoring and client revisions with AI.
 - The Olson Group (employee benefits and group insurance): Director of Marketing 2014 to 2020, VP of Marketing 2020 to 2025. Built the company website, managed its CRMs (Salesforce and HubSpot), and connected the CRM to email to automate lead generation.
 - State Farm, sales and marketing, 2013 to 2014: passed the Property and Casualty and the Life and Health licensing exams.
