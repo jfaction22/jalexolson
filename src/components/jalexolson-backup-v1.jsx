@@ -258,7 +258,7 @@ const INCIDENTS = [
     title: "Open-proxy abuse on the prerender fleet",
     problem: "prerender endpoint abused as a free rendering proxy; containers restarted 6,844 times",
     fix: "domain allowlist, per-origin rate limits at the Worker, hard container timeouts",
-    outcome: "abuse traffic to zero; paying customers never saw an outage",
+    outcome: "abuse traffic to zero; the client sites it serves never saw an outage",
   },
   {
     id: "IR-02",

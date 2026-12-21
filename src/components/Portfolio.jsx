@@ -74,7 +74,7 @@ const BUILDS = [
     what: "Prerendering service running for 5 client websites",
     points: [
       "Built a Cloudflare Worker that serves rendered pages to search and AI crawlers while people get the app. About 197,000 renders logged as of December 2026.",
-      "Contained an open-proxy abuse incident (6,844 container restarts) with a domain allowlist, per-origin rate limits and hard timeouts, with no outage for paying customers.",
+      "Contained an open-proxy abuse incident (6,844 container restarts) with a domain allowlist, per-origin rate limits and hard timeouts, with no outage for the client sites it serves.",
     ],
     stack: ["Cloudflare Workers", "Docker", "Redis"],
     img: "/rendrit-dashboard.webp",
@@ -247,7 +247,7 @@ const INCIDENTS = [
     title: "Open-proxy abuse on the prerender fleet",
     problem: "prerender endpoint abused as a free rendering proxy; containers restarted 6,844 times",
     fix: "domain allowlist, per-origin rate limits at the Worker, hard container timeouts",
-    outcome: "abuse traffic to zero; paying customers never saw an outage",
+    outcome: "abuse traffic to zero; the client sites it serves never saw an outage",
   },
   {
     id: "IR-02",
