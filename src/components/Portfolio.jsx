@@ -68,6 +68,19 @@ const BUILDS = [
     imgAlt: "BuildAGolfSim home page: a room check that shows which kinds of launch monitor fit a 12 by 17 foot room, with a to-scale drawing of the room",
   },
   {
+    // The client is not named here until Jack confirms it may be public.
+    name: "CRM for a payments company",
+    status: "client",
+    statusLabel: "Client build",
+    what: "A custom CRM with an MCP server and a card processor integration",
+    points: [
+      "Built the client's entire CRM from scratch in a three-month engagement.",
+      "Implemented an MCP server so the company's LLM can work with the CRM.",
+      "Connected it to third-party applications, including credit card processing: processor file ingestion and a user offboarding flow with access revocation.",
+    ],
+    stack: ["Custom CRM", "MCP server", "Payments integration"],
+  },
+  {
     name: "Rendr.it",
     status: "live",
     statusLabel: "In production",
@@ -148,7 +161,7 @@ const BACKGROUND = [
     org: "Independent builder",
     role: "Colorado",
     text:
-      "I scope, build and run software for clients and for my own products, from first conversation to handoff and support. Recent work includes a three-month client engagement on a payments platform (card processor file ingestion and a user offboarding flow with access revocation) and several e-commerce stores, one of which I operated for a year.",
+      "I scope, build and run software for clients and for my own products, from first conversation to handoff and support. Recent work includes building a payments company's CRM from scratch, with an MCP server for its LLM and a credit card processor integration, and several e-commerce stores, one of which I operated for a year.",
   },
   {
     org: "Levotate",
@@ -1122,7 +1135,7 @@ export default function Portfolio() {
                 <div>
                   <div className="pf-build-head">
                     <h3 className="pf-build-name">{b.name}</h3>
-                    <Chip tone={b.status === "live" ? "green" : "accent"}>{b.statusLabel}</Chip>
+                    <Chip tone={{ live: "green", wip: "accent" }[b.status] || "line"}>{b.statusLabel}</Chip>
                   </div>
                   <p className="pf-build-what">{b.what}</p>
                   {b.href ? (
