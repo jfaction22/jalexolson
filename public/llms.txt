@@ -8,7 +8,7 @@
 - [BuildAGolfSim](https://buildagolfsim.com): live consumer price comparison product for golf simulators. Prototyped in Lovable, rebuilt with Claude Code on Cloudflare Workers and Supabase, cut over in December 2026 with every user account intact. The price pipeline holds 20,000+ price observations across 202 products and 49 retailers.
 - Rendr.it: prerendering service in production for 5 client websites. A Cloudflare Worker serves rendered pages to search and AI crawlers while people get the app. About 197,000 renders logged as of December 2026.
 - Automations and internal tools: the CRM and ticketing platform that ran a 100+ site agency, self-hosted n8n with multi-agent content workflows, Claude Code skills, an MCP server, and Python tooling (a model eval rig and a trading bot with Monte Carlo parameter sweeps).
-- UseBylaws (pre-launch, no outside users yet): a Claude pipeline that audits HOA governing documents against Colorado statute, with a regression harness built on an attorney's reviewed findings.
+- [Bylaws.app](https://bylaws.app) (live site, no outside users yet): a Claude pipeline that audits HOA governing documents against Colorado statute, with a regression harness built on an attorney's reviewed findings.
 
 ## Background
 
