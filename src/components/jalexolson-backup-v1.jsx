@@ -1,6 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 // ARCHIVED · v1 generalist portfolio (pre-consulting pivot)
-// Kept byte-for-byte for reference — the Build > Buy argument,
+// Kept for reference (Levotate wording updated Dec 2026) —
+// the Build > Buy argument,
 // the savings receipt, and the six-service deck live here and
 // are good material for a future /apps page.
 //
@@ -171,10 +172,9 @@ const PRODUCTS = [
     name: "Levotate",
     img: "/levotate.webp",
     imgAlt: "Levotate agency site: next-level lead generation for local businesses, with a client website preview",
-    retired: true,
-    what: "My web development and marketing agency, now sunset",
+    what: "My web development and marketing agency",
     detail:
-      "Ran over a hundred WordPress sites in production on a dedicated server I administered myself. Performance, SEO, ads, backups, the works. Built up and sold a 34 client management business along the way.",
+      "Ran over a hundred WordPress sites in production on a dedicated server I administered myself. Performance, SEO, ads, backups, the works.",
     stack: ["WordPress", "cPanel/WHM", "Cloudflare", "SEO"],
   },
 ];
@@ -258,7 +258,7 @@ const INCIDENTS = [
     title: "Open-proxy abuse on the prerender fleet",
     problem: "prerender endpoint abused as a free rendering proxy; containers restarted 6,844 times",
     fix: "domain allowlist, per-origin rate limits at the Worker, hard container timeouts",
-    outcome: "abuse traffic to zero; paying customers never saw an outage",
+    outcome: "abuse traffic to zero; the client sites it serves never saw an outage",
   },
   {
     id: "IR-02",
@@ -1138,7 +1138,7 @@ export default function PortfolioBackupV1() {
                 I build <span className="pf-hl">bespoke apps</span> tailored to what people actually want.
               </h1>
               <p style={{ fontSize: 17, color: C.slate, lineHeight: 1.7, maxWidth: 560, margin: "0 0 26px" }}>
-                I have 14+ years building for the web. I sold off a WordPress agency that had over 100 clients in its heyday.
+                I have 14+ years building for the web. I run a WordPress agency that had over 100 clients in its heyday.
                 I've built 5 different SaaS products, dozens of AI automations and agents.
               </p>
               <div>

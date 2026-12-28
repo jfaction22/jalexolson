@@ -1,15 +1,39 @@
 ---
 import Portfolio from "../components/Portfolio.jsx";
+
+const title = "J Alex Olson · AI builder";
+const description =
+  "AI builder with an insurance and business operations background. I find the work that costs a team the most hours and rebuild it with Claude Code, the Claude API and MCP.";
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "J Alex Olson",
+  jobTitle: "AI builder",
+  description,
+  url: "https://jalexolson.com",
+  image: "https://jalexolson.com/jack-maroon-bells.webp",
+  email: "mailto:jack@jalexolson.com",
+  address: { "@type": "PostalAddress", addressRegion: "CO", addressCountry: "US" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Nebraska-Lincoln" },
+  knowsAbout: ["AI automation", "Claude Code", "Model Context Protocol", "n8n", "Workflow automation", "Insurance"],
+  sameAs: ["https://www.linkedin.com/in/j-alex-olson/", "https://github.com/jfaction22"],
+};
 ---
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>J Alex Olson — Products, Platforms, Agents</title>
-    <meta name="description" content="Founder-engineer running four SaaS products and 100+ production sites. Edge infrastructure, React, and AI-native development." />
-    <meta property="og:title" content="J Alex Olson" />
-    <meta property="og:description" content="Products, platforms, and the agents that ship both." />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://jalexolson.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="I find the work that costs a team the most hours and rebuild it with AI." />
     <meta property="og:url" content="https://jalexolson.com" />
+    <meta property="og:image" content="https://jalexolson.com/jack-maroon-bells.webp" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <link rel="preload" as="image"
    imagesrcset="/jack-maroon-bells-480.webp 480w, /jack-maroon-bells.webp 780w"
    imagesizes="(max-width: 760px) 90vw, 400px"
