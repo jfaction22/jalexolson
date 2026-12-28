@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 // ─────────────────────────────────────────────────────────────
 
 const PHOTO = "/jack-maroon-bells.webp";
-const EMAIL = "jack@jalexolson.com";
+const EMAIL = "alex@levotate.com";
 
 const C = {
   paper: "#F7F8F6",
